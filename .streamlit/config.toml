@@ -1,2 +1,11 @@
 [server]
 maxUploadSize = 1
+fileWatcherType = "none"
+
+[theme]
+base = "light"
+primaryColor = "#0D9488"
+backgroundColor = "#F4F7FB"
+secondaryBackgroundColor = "#E9EFF6"
+textColor = "#0F172A"
+font = "sans serif"

@@ -22,12 +22,6 @@ def get_session_df() -> pd.DataFrame | None:
 def set_session_df(df: pd.DataFrame) -> None:
     st.session_state["transactions_df"] = df
 
-
-def clear_session() -> None:
-    for key in ["transactions_df", "chat_history"]:
-        st.session_state.pop(key, None)
-
-
 def get_chat_history() -> list:
     return st.session_state.setdefault("chat_history", [])
 

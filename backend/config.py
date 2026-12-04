@@ -9,9 +9,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 CHROMA_COLLECTION_NAME = "transactions"
 
 GROQ_MODEL_NAME = "openai/gpt-oss-120b"
-# GEMINI_MODEL_NAME = "gemini-3.6-flash"
-# GEMINI_MODEL_NAME = "gemini-3.6-flash"
-# ENV_GEMINI_API_KEY = "GEMINI_API_KEY"
 
 LLM_TEMPERATURE = 0.2
 LLM_MAX_RETRIES = 2
@@ -20,8 +17,6 @@ EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 
 ENV_GROQ_API_KEY = "GROQ_API_KEY"
-ENV_GEMINI_API_KEY = "GEMINI_API_KEY"
-
 
 KOTAK_COLUMN_MAP = {
     "date": "Date",
