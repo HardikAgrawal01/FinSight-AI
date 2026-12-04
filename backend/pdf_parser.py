@@ -9,16 +9,6 @@ def is_scanned(pdf_bytes: bytes) -> bool:
         text = "".join(page.extract_text() or "" for page in pdf.pages)
     return len(text.strip()) < 50
 
-# kotak
-def extract_tables_native(pdf_bytes: bytes) -> list:
-    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-        rows = []
-        for i, page in enumerate(pdf.pages):
-            table = page.extract_table()
-            if table:
-                rows.extend(table)
-    return rows
-
 def extract_tables_native(pdf_bytes: bytes) -> list:
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         rows = []
@@ -31,8 +21,6 @@ def extract_tables_native(pdf_bytes: bytes) -> list:
                     "horizontal_strategy": "text",
                 })
                 tables = [fallback] if fallback else []
-
-            page_row_count = sum(len(t) for t in tables)
 
             for table in tables:
                 rows.extend(table)

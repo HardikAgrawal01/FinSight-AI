@@ -30,16 +30,25 @@ def embed_transactions(df) -> None:
         ids=ids,
         documents=documents,
         embeddings=embeddings,
-        metadatas=metadatas,
+        metadatas=metadatas, # type: ignore
     )
 
 
-def query_similar(question: str, n_results: int = 10) -> list[dict]:
-    # semantic search over transaction descriptions for the chat router
+def query_similar(question: str, n_results: int = 10, max_distance: float = 1.25) -> list[dict]:
+    count = _collection.count()
+    if count == 0:
+        return []
     query_embedding = _model.encode([question]).tolist()
-    results = _collection.query(query_embeddings=query_embedding, n_results=n_results)
+    results = _collection.query(query_embeddings=query_embedding, n_results=min(n_results, count))
+
+    documents = results["documents"]
+    metadatas = results["metadatas"]
+    distances = results["distances"]
+    if not documents or not metadatas or not distances:
+        return []
 
     matches = []
-    for doc, meta in zip(results["documents"][0], results["metadatas"][0]):
-        matches.append({"description": doc, **meta})
+    for doc, meta, dist in zip(documents[0], metadatas[0], distances[0]):
+        if dist <= max_distance:
+            matches.append({"description": doc, **meta})
     return matches

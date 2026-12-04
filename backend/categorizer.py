@@ -1,6 +1,6 @@
 import pandas as pd
 from backend import config
-from backend.llm import ask_llm
+from backend.llm import ask_llm,LLMError
 
 
 def extract_merchant(description: str) -> str:
@@ -24,7 +24,11 @@ def llm_categorize_batch(descriptions: list[str]) -> list[str]:
         f"{categories}. Reply with exactly one line per transaction, in the format "
         f"'NUMBER: CATEGORY', same numbering as given, nothing else.\n\n{numbered}"
     )
-    response = ask_llm(prompt).strip().splitlines()
+
+    try:
+        response = ask_llm(prompt,system_prompt=None).strip().splitlines()
+    except LLMError:
+        return [config.DEFAULT_CATEGORY for _ in descriptions]
 
     result_map = {}
     for line in response:

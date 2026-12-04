@@ -23,7 +23,7 @@ def validate_schema(df: pd.DataFrame) -> pd.DataFrame:
 
     df = df[EXPECTED_COLUMNS].copy()
 
-    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df["date"] = pd.to_datetime(df["date"], errors="coerce",dayfirst=True)
     df["debit"] = pd.to_numeric(df["debit"], errors="coerce").fillna(0.0)
     df["credit"] = pd.to_numeric(df["credit"], errors="coerce").fillna(0.0)
     df["balance"] = pd.to_numeric(df["balance"], errors="coerce")

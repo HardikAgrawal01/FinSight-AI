@@ -40,8 +40,20 @@ def top_merchants(df: pd.DataFrame, n: int = 5) -> pd.DataFrame:
 # ---------------------------
 
 
-def category_pie_chart(df):
+def _style_chart(fig):
+    fig.update_layout(
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        margin=dict(t=50, l=16, r=16, b=16),
+        font=dict(color="#0F172A"),
+        title_font=dict(size=16, color="#0F172A"),
+    )
+    fig.update_xaxes(showgrid=False)
+    fig.update_yaxes(gridcolor="#E2E8F0")
+    return fig
 
+
+def category_pie_chart(df):
     data = spend_by_category(df)
 
     fig = px.pie(
@@ -50,24 +62,16 @@ def category_pie_chart(df):
         values="debit",
         hole=0.45,
         title="Spending by Category",
-        color_discrete_sequence=px.colors.qualitative.Bold
+        color_discrete_sequence=px.colors.qualitative.Bold,
     )
 
-    return fig
-
+    return _style_chart(fig)
 
 
 def income_expense_chart(df):
-
     data = pd.DataFrame({
-        "Type": [
-            "Income",
-            "Expense"
-        ],
-        "Amount": [
-            total_income(df),
-            total_expense(df)
-        ]
+        "Type": ["Income", "Expense"],
+        "Amount": [total_income(df), total_expense(df)],
     })
 
     fig = px.bar(
@@ -78,17 +82,16 @@ def income_expense_chart(df):
         title="Income vs Expense",
         color="Type",
         color_discrete_map={
-            "Income": "#00C853",      # Green
-            "Expense": "#FF3D00"      # Red
-        }
+            "Income": "#10B981",
+            "Expense": "#EF4444",
+        },
     )
+    fig.update_traces(texttemplate="₹%{text:,.0f}", textposition="outside")
 
-    return fig
-
+    return _style_chart(fig)
 
 
 def monthly_trend_chart(df):
-
     data = monthly_trend(df)
 
     fig = px.line(
@@ -97,18 +100,13 @@ def monthly_trend_chart(df):
         y=["credit", "debit"],
         markers=True,
         title="Monthly Cash Flow",
-        color_discrete_sequence=[
-            "#00C853",
-            "#FF3D00"
-        ]
+        color_discrete_sequence=["#10B981", "#EF4444"],
     )
 
-    return fig
-
+    return _style_chart(fig)
 
 
 def balance_chart(df):
-
     data = df.sort_values("date")
 
     fig = px.area(
@@ -116,15 +114,13 @@ def balance_chart(df):
         x="date",
         y="balance",
         title="Balance Trend",
-        color_discrete_sequence=["#27C2CD"]
+        color_discrete_sequence=["#0D9488"],
     )
 
-    return fig
-
+    return _style_chart(fig)
 
 
 def top_merchants_chart(df):
-
     data = top_merchants(df, 10)
 
     fig = px.bar(
@@ -135,7 +131,8 @@ def top_merchants_chart(df):
         title="Top Merchants",
         text="debit",
         color="debit",
-        color_continuous_scale="Turbo"
+        color_continuous_scale="Teal",
     )
+    fig.update_traces(texttemplate="₹%{text:,.0f}", textposition="outside")
 
-    return fig
+    return _style_chart(fig)
